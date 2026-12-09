@@ -1,0 +1,68 @@
+{% extends 'simple_base.html' %}
+
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center px-4">
+  <div class="w-full max-w-md bg-[#161926]/90 border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-md">
+    
+    <!-- Progress Indicator -->
+    <div class="flex items-center justify-between mb-8">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 flex items-center justify-center bg-purple-500/20 text-purple-400 border border-purple-500/40 rounded-full text-xs font-bold">✓</span>
+        <span class="text-xs font-medium text-gray-300">Email</span>
+      </div>
+      <div class="h-[2px] flex-1 bg-purple-500/40 mx-3"></div>
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 flex items-center justify-center bg-purple-600 text-white rounded-full text-xs font-bold">2</span>
+        <span class="text-xs font-medium text-white">OTP</span>
+      </div>
+      <div class="h-[2px] flex-1 bg-white/10 mx-3"></div>
+      <div class="flex items-center gap-2 opacity-40">
+        <span class="w-7 h-7 flex items-center justify-center bg-white/10 text-gray-400 rounded-full text-xs font-bold">3</span>
+        <span class="text-xs font-medium text-gray-400">Account</span>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <h2 class="text-xl font-bold text-white mb-1">Enter Verification OTP</h2>
+      <p class="text-xs text-gray-400">We have sent a 6-digit code to <span class="text-purple-400 font-medium">{{ email }}</span></p>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+      {% for message in messages %}
+        <div class="p-3 mb-4 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <!-- Form -->
+    <form method="POST" class="space-y-4">
+      {% csrf_token %}
+      <div>
+        <label class="block text-xs font-medium text-gray-300 mb-1.5 text-center">6-Digit OTP</label>
+        <input 
+          type="text" 
+          name="otp" 
+          maxlength="6" 
+          required 
+          placeholder="••••••"
+          autocomplete="off"
+          class="w-full text-center tracking-[0.5em] text-lg font-bold bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-purple-400 placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-all"
+        />
+      </div>
+
+      <button 
+        type="submit" 
+        class="w-full bg-purple-600 hover:bg-purple-500 text-white font-medium py-2.5 rounded-xl text-xs transition-all shadow-lg shadow-purple-600/25 active:scale-[0.98]">
+        Verify & Continue
+      </button>
+    </form>
+
+    <div class="mt-4 text-center">
+      <a href="{% url 'register_step1' %}" class="text-xs text-gray-500 hover:text-gray-400 transition-colors">Change Email</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

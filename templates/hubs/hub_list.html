@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-8 px-4">
+
+  <!-- Header & Search Bar -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+    <div>
+      <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+        <span>
+          <svg class="w-7 h-7  inline-block mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zM2.25 12h19.5m-16.5-4.5h13.5m-13.5 9h13.5M12 3a15.3 15.3 0 014 9 15.3 15.3 0 01-4 9 15.3 15.3 0 01-4-9 15.3 15.3 0 014-9z" />
+          </svg>
+        </span> Developer Hubs
+      </h1>
+      <p class="text-xs text-gray-400 mt-1">
+        Explore communities, ask questions, and share project updates
+      </p>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <!-- Search Form -->
+      <form method="get" action="{% url 'hub_list' %}" class="relative flex-1 md:w-64">
+        <input type="text" 
+               name="q" 
+               value="{{ query }}" 
+               placeholder="Search hubs..." 
+               class="w-full bg-[#161926] border border-white/10 text-white text-xs rounded-xl pl-9 pr-4 py-2.5 focus:outline-none focus:border-[#8B5CF6] transition-all">
+        <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
+      </form>
+
+      <!-- Create Hub Button -->
+      <a href="{% url 'create_hub' %}" 
+         class="bg-[#8B5CF6] hover:bg-[#8B5CF6]/90 text-white font-semibold text-xs px-4 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-1.5 whitespace-nowrap">
+        <span>➕</span> New Hub
+      </a>
+    </div>
+  </div>
+
+  <!-- Hubs Grid -->
+  {% if hubs %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for hub in hubs %}
+        <div class="bg-[#161926] border border-white/10 rounded-2xl p-5 shadow-none hover:border-[#8B5CF6]/40 transition-all flex flex-col justify-between">
+          
+          <div>
+            <!-- Hub Icon & Title -->
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex items-center justify-center text-[#8B5CF6] font-bold text-base">
+                #
+              </div>
+              
+              <span class="text-[11px] font-medium text-gray-400 bg-[#0D0F17] px-2.5 py-1 rounded-full border border-white/5">
+                {% if hub.members %}{{ hub.members.count }}{% else %}0{% endif %} members
+              </span>
+            </div>
+
+            <h3 class="text-base font-bold text-white mb-1">
+              <a href="{% url 'hub_detail' hub.id %}" class="hover:text-[#8B5CF6] transition-colors">
+                #{{ hub.name }}
+              </a>
+            </h3>
+
+            <p class="text-xs text-gray-400 line-clamp-2 leading-relaxed mb-4">
+              {{ hub.description|default:"No description provided for this hub." }}
+            </p>
+          </div>
+
+          <!-- Bottom Action -->
+          <div class="pt-3 border-t border-white/5 flex items-center justify-between">
+            <span class="text-[10px] text-gray-500">
+              {% if hub.posts %}{{ hub.posts.count }} posts{% else %}0 posts{% endif %}
+            </span>
+
+            <a href="{% url 'hub_detail' hub.slug %}" 
+               class="text-xs font-semibold text-[#8B5CF6] hover:underline flex items-center gap-1">
+              View Community →
+            </a>
+          </div>
+
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-16 bg-[#161926] border border-white/10 rounded-3xl p-8">
+      <div class="text-4xl mb-3">🏜️</div>
+      <h3 class="text-base font-bold text-white">No Hubs Found</h3>
+      <p class="text-xs text-gray-400 mt-1 mb-5">
+        {% if query %}No communities match your search "{{ query }}".{% else %}Be the first one to start a developer community!{% endif %}
+      </p>
+      <a href="{% url 'create_hub' %}" class="inline-block bg-[#8B5CF6] text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-md">
+        Create Hub 🚀
+      </a>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

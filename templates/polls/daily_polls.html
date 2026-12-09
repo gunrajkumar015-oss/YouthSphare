@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-8 px-4">
+
+  <!-- Header Section -->
+  <div class="text-center mb-8">
+    <h1 class="text-2xl md:text-3xl font-extrabold text-white flex items-center justify-center gap-2">
+      <span>
+        <svg class="w-7 h-7 text-indigo-400 inline-block mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+        </svg>
+      </span> Daily Micro-Polls & Trends
+    </h1>
+    <p class="text-xs md:text-sm text-gray-400 mt-1">
+      Vote on daily trending topics in Tech, Exams, Sports, and Campus Memes.
+    </p>
+
+    <!-- Category Filter Chips -->
+    <div class="flex flex-wrap justify-center gap-2 mt-5">
+      <a href="{% url 'daily_polls_feed' %}" 
+         class="text-xs px-3.5 py-1.5 rounded-full font-semibold transition-all {% if not selected_category %}bg-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/30{% else %}bg-white/5 text-gray-400 border border-white/10{% endif %}">
+        🔥 All Trends
+      </a>
+      <a href="?category=tech" 
+         class="text-xs px-3.5 py-1.5 rounded-full font-semibold transition-all {% if selected_category == 'tech' %}bg-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/30{% else %}bg-white/5 text-gray-400 border border-white/10{% endif %}">
+        💻 Tech & AI
+      </a>
+      <a href="?category=exams" 
+         class="text-xs px-3.5 py-1.5 rounded-full font-semibold transition-all {% if selected_category == 'exams' %}bg-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/30{% else %}bg-white/5 text-gray-400 border border-white/10{% endif %}">
+        📚 Exams (SSC/GATE)
+      </a>
+      <a href="?category=sports" 
+         class="text-xs px-3.5 py-1.5 rounded-full font-semibold transition-all {% if selected_category == 'sports' %}bg-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/30{% else %}bg-white/5 text-gray-400 border border-white/10{% endif %}">
+        🏏 Cricket & Sports
+      </a>
+      <a href="?category=memes" 
+         class="text-xs px-3.5 py-1.5 rounded-full font-semibold transition-all {% if selected_category == 'memes' %}bg-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/30{% else %}bg-white/5 text-gray-400 border border-white/10{% endif %}">
+        🔥 Memes & Campus
+      </a>
+    </div>
+  </div>
+
+  {% include 'polls/partials/create_polls_form.html' %}
+
+  <!-- Polls Feed List -->
+  <div class="space-y-6" id="polls-feed-list">
+    {% for poll in polls %}
+      <div id="poll-card-{{ poll.id }}">
+        {% include 'polls/partials/poll_card.html' %}
+      </div>
+    {% empty %}
+      <div class="text-center py-16 bg-[#161926] border border-white/10 rounded-3xl p-8">
+        <p class="text-xs text-slate-400">No active polls in this category right now. Check back tomorrow!</p>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

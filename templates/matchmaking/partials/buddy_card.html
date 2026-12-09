@@ -1,0 +1,75 @@
+<div id="buddy-card-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% if matched_user %}
+        <!-- It's a Match Alert Modal -->
+        <div class="mb-4 p-4 bg-purple-600/20 border border-purple-500 rounded-2xl text-center animate-bounce">
+            <h4 class="text-sm font-bold text-purple-300">🎉 It's a Match with {{ matched_user.username }}!</h4>
+            <p class="text-xs text-slate-300 mt-1">Aap ab ek dusre se connect kar sakte hain.</p>
+        </div>
+    {% endif %}
+
+    {% if candidate %}
+        {% for cand in candidate %}
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl overflow-hidden">
+                <!-- Compatibility Score Badge -->
+                <div class="bg-purple-500/10 border border-purple-500/30 text-purple-400 font-mono font-bold text-xs px-3 py-1 rounded-full">
+                    ⚡ {{ score }}% Match
+                </div>
+
+                <!-- Profile Info -->
+                <div class="flex items-center gap-4 mb-4 mt-4">
+                    <div class="w-14 h-14 bg-purple-600 rounded-2xl flex items-center justify-center text-xl font-bold text-white">
+                        {{ cand.username|slice:":1"|upper }}
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">{{ cand.first_name|default:cand.username }}</h3>
+                        <p class="text-xs text-slate-400">@{{ cand.username }}</p>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-300 mb-4">{{ cand.buddy_profile.bio|default:"No bio added yet." }}</p>
+
+                <!-- Skills & Looking For -->
+                <div class="space-y-2 mb-6">
+                    <div>
+                        <span class="text-[10px] text-slate-400 uppercase font-semibold block mb-1">Skills</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            {% for skill in cand.buddy_profile.get_skills_list %}
+                                <span class="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded-lg border border-slate-700">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-slate-400 uppercase font-semibold block mb-1">Looking For</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            {% for goal in cand.buddy_profile.get_looking_for_list %}
+                                <span class="px-2 py-0.5 bg-purple-500/10 text-purple-300 text-[10px] rounded-lg border border-purple-500/20">{{ goal }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match Actions (Pass / Like Buttons) -->
+                <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-800">
+                    <button hx-post="{% url 'match_action' cand.id 'pass' %}"
+                            hx-target="#buddy-card-container"
+                            hx-swap="outerHTML"
+                            class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl transition-all">
+                        ❌ Pass
+                    </button>
+                    <button hx-post="{% url 'match_action' cand.id 'like' %}"
+                            hx-target="#buddy-card-container"
+                            hx-swap="outerHTML"
+                            class="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-xl transition-all shadow-lg shadow-purple-600/30">
+                        ⚡ Connect / Like
+                    </button>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <!-- Empty State -->
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center">
+            <h3 class="text-base font-bold text-white mb-1">No More Buddies Found!</h3>
+            <p class="text-xs text-slate-400">Aapne saare potential matches check kar liye hain. Naye profiles ke liye baad mein check karein.</p>
+        </div>
+    {% endif %}
+</div>

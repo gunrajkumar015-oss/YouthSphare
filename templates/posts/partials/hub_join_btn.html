@@ -1,0 +1,6 @@
+<button hx-post="{% url 'toggle_hub' hub.slug %}"
+        hx-target="#hub-join-container"
+        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+        class="{% if is_member %}bg-white/10 text-gray-300 hover:bg-rose-500/20 hover:text-rose-400{% else %}bg-[#8B5CF6] text-white hover:bg-[#8B5CF6]/90{% endif %} font-semibold text-xs px-5 py-2.5 rounded-xl transition-all">
+  {% if is_member %}Leave Hub{% else %}Join Hub 🚀{% endif %}
+</button>

@@ -1,0 +1,7 @@
+<div class="bg-[#161926] border border-white/10 rounded-xl p-3 text-xs">
+  <div class="flex items-center justify-between mb-1.5">
+    <span class="font-bold text-white">@{{ comment.author.username }}</span>
+    <span class="text-[10px] text-gray-500 font-mono">{{ comment.created_at|timesince }} ago</span>
+  </div>
+  <p class="text-gray-300">{{ comment.content }}</p>
+</div>

@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+  
+  <!-- Title Header -->
+  <div class="mb-8 border-b border-white/10 pb-4 flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-white flex items-center gap-2.5">
+        <svg class="w-6 h-6 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        Personal & Educational Profile
+      </h1>
+      <p class="text-xs text-gray-400 mt-1">Manage your complete account details, education history, and current profession.</p>
+    </div>
+  </div>
+
+  
+  <form method="POST" class="space-y-4">
+    {% csrf_token %}
+
+    <!-- 🔒 SECTION 1: ACCOUNT IDENTITY (DATABASE READ-ONLY) -->
+    <div class="bg-[#161926]/90 border border-white/10 rounded-2xl p-6 shadow-xl backdrop-blur-md">
+      <div class="flex items-center justify-between mb-4 border-b border-white/5 pb-3">
+        <h2 class="text-sm font-semibold text-purple-400 flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          System Credentials (Non-Editable)
+        </h2>
+        <span class="text-[10px] text-gray-500 bg-white/5 px-2.5 py-1 rounded-full border border-white/5">Locked by Database</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-gray-400 mb-1.5">Username</label>
+          <input type="text" value="{{ user.username }}" disabled class="w-full bg-[#0D0F17]/60 border border-white/5 rounded-xl px-3.5 py-2.5 text-xs text-gray-400 cursor-not-allowed select-none font-mono"/>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gray-400 mb-1.5">Email Address</label>
+          <input type="email" value="{{ user.email }}" disabled class="w-full bg-[#0D0F17]/60 border border-white/5 rounded-xl px-3.5 py-2.5 text-xs text-gray-400 cursor-not-allowed select-none font-mono"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- 👤 SECTION 2: PERSONAL DETAILS -->
+    <div class="bg-[#161926]/90 border border-white/10 rounded-2xl p-6 shadow-xl backdrop-blur-md">
+      <h2 class="text-sm font-semibold text-white mb-4 border-b border-white/5 pb-3">Personal & Contact Info</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">First Name</label>
+          <input type="text" name="first_name" value="{{ user.first_name }}" placeholder="John" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Last Name</label>
+          <input type="text" name="last_name" value="{{ user.last_name }}" placeholder="Doe" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Phone Number</label>
+          <input type="text" name="phone_number" value="{{ profile.phone_number|default:'' }}" placeholder="+91 9876543210" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Date of Birth (DOB)</label>
+          <input type="date" name="dob" value="{{ profile.dob|date:'Y-m-d' }}" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Full Street Address</label>
+          <textarea name="address" rows="2" placeholder="House/Flat No, Area, Landmark" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl p-3 text-xs text-gray-200 focus:outline-none focus:border-purple-500">{{ profile.address|default:'' }}</textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1.5">City</label>
+            <input type="text" name="city" value="{{ profile.city|default:'' }}" placeholder="Lucknow" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1.5">State</label>
+            <input type="text" name="state" value="{{ profile.state|default:'' }}" placeholder="Uttar Pradesh" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🎓 SECTION 3: ACADEMIC & STUDY DETAILS -->
+    <div class="bg-[#161926]/90 border border-white/10 rounded-2xl p-6 shadow-xl backdrop-blur-md">
+      <h2 class="text-sm font-semibold text-white mb-4 border-b border-white/5 pb-3">Academic & Study Background</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Highest Qualification</label>
+          <input type="text" name="highest_qualification" value="{{ profile.highest_qualification|default:'' }}" placeholder="e.g. Graduation / Post-Grad" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Degree</label>
+          <input type="text" name="degree" value="{{ profile.degree|default:'' }}" placeholder="e.g. B.Tech / BCA / B.Sc" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Course / Specialization</label>
+          <input type="text" name="course" value="{{ profile.course|default:'' }}" placeholder="e.g. Computer Science" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">College / University Name</label>
+          <input type="text" name="institution" value="{{ profile.institution|default:'' }}" placeholder="e.g. ABC Institute of Technology" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Graduation / Passing Year</label>
+          <input type="number" name="graduation_year" value="{{ profile.graduation_year|default:'' }}" placeholder="2026" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-gray-300 mb-1.5">Other Certificates / Training</label>
+        <textarea name="certificates" rows="2" placeholder="e.g. Full Stack Web Development (WSCube Tech), Python Certification, ML Basics" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl p-3 text-xs text-gray-200 focus:outline-none focus:border-purple-500">{{ profile.certificates|default:'' }}</textarea>
+      </div>
+    </div>
+
+    <!-- 💼 SECTION 4: WORK & OTHER ACTIVITIES -->
+    <div class="bg-[#161926]/90 border border-white/10 rounded-2xl p-6 shadow-xl backdrop-blur-md ">
+      <h2 class="text-sm font-semibold text-white mb-4 border-b border-white/5 pb-3">Work, Occupation & Skills</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Current Occupation / Role</label>
+          <input type="text" name="occupation" value="{{ profile.occupation|default:'' }}" placeholder="e.g. MERN / Django Developer, Student" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Key Skills</label>
+          <input type="text" name="skills" value="{{ profile.skills|default:'' }}" placeholder="e.g. Python, Django, React, Tailwind CSS" class="w-full bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-purple-500"/>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-gray-300 mb-1.5">Other Work / Projects Details</label>
+        <textarea name="other_work" rows="3" placeholder="Describe any freelance work, news channel portal development, personal apps, or side projects you are working on..." class="w-full bg-[#0D0F17] border border-white/10 rounded-xl p-3 text-xs text-gray-200 focus:outline-none focus:border-purple-500">{{ profile.other_work|default:'' }}</textarea>
+      </div>
+    </div>
+
+    <!-- SAVE BUTTON -->
+    <div class="text-right pt-3">
+      <button type="submit" class="px-4 py-3 bg-purple-600 hover:bg-purple-500 text-white font-medium text-xs rounded-xl transition-all shadow-lg shadow-purple-600/25 active:scale-95">
+        Save Profile Details
+      </button>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

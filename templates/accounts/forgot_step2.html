@@ -1,0 +1,43 @@
+{% extends 'simple_base.html' %}
+
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center px-4">
+  <div class="w-full max-w-md bg-[#161926]/90 border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-md">
+    <div class="text-center mb-6">
+      <h2 class="text-xl font-bold text-white mb-1">Enter Reset OTP</h2>
+      <p class="text-xs text-gray-400">Sent to <span class="text-purple-400">{{ email }}</span></p>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="p-3 mb-4 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <form id="otp-form" method="POST" class="space-y-4">
+      {% csrf_token %}
+      <div>
+        <input id="otp-input" type="text" name="otp" maxlength="6" required placeholder="••••••" autocomplete="off" class="w-full text-center tracking-[0.5em] text-lg font-bold bg-[#0D0F17] border border-white/10 rounded-xl px-3.5 py-2.5 text-purple-400 focus:outline-none focus:border-purple-500 transition-all"/>
+      </div>
+      <button id="submit-btn" type="submit" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-medium py-2.5 rounded-xl text-xs transition-all shadow-lg shadow-purple-600/25">Verify OTP</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const otpInput = document.getElementById('otp-input');
+  const otpForm = document.getElementById('otp-form');
+  const submitBtn = document.getElementById('submit-btn');
+
+  otpInput?.addEventListener('input', function() {
+    this.value = this.value.replace(/[^0-9]/g, '');
+    if (this.value.length === 6) {
+      submitBtn.innerText = "Verifying...";
+      submitBtn.disabled = true;
+      otpForm.submit();
+    }
+  });
+</script>
+{% endblock %}

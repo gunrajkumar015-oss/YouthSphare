@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div id="modal-backdrop" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 overflow-y-auto">
+  <div class="relative w-full max-w-lg bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden text-slate-100 animate-in fade-in zoom-in duration-200">
+    
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800/80 bg-slate-900/50">
+      <div class="flex items-center gap-3">
+        <span class="p-2 bg-indigo-500/10 text-indigo-400 rounded-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.62 48.62 0 0112 20.904a48.62 48.62 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84 51.39 51.39 0 00-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-5.25 6.557c0 1.127.08 2.236.233 3.32"/>
+          </svg>
+        </span>
+        <h3 class="font-semibold text-lg text-slate-100">Request Mentorship</h3>
+      </div>
+      <button onclick="document.getElementById('modal-backdrop').remove()" class="p-1.5 text-slate-400 hover:text-white bg-slate-800/50 hover:bg-slate-800 rounded-lg transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Form -->
+    <form hx-post="{% url 'request_mentorship' mentor.id %}" hx-target="#modal-container" hx-swap="innerHTML" class="p-6 space-y-4">
+      {% csrf_token %}
+
+      <!-- Mentor Info Header -->
+      <div class="flex items-center gap-3 p-3 bg-slate-800/40 border border-slate-800 rounded-xl">
+        <div class="w-10 h-10 rounded-full bg-indigo-600/20 text-indigo-400 flex items-center justify-center font-bold text-sm">
+          {{ mentor.username|slice:":2"|upper }}
+        </div>
+        <div>
+          <p class="text-xs text-slate-400">Requesting Session From</p>
+          <p class="text-sm font-semibold text-slate-200">{{ mentor.get_full_name|default:mentor.username }}</p>
+        </div>
+      </div>
+
+      <!-- Topic Field -->
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Topic / Focus Area</label>
+        <input type="text" name="topic" required placeholder="e.g. MERN Stack Code Review, Career Guidance" 
+               class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors">
+      </div>
+
+      <!-- Preferred Slot / Duration -->
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Preferred Time / Notes</label>
+        <input type="text" name="preferred_time" placeholder="e.g. Weekends (Evening) or 30-min call" 
+               class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors">
+      </div>
+
+      <!-- Message Field -->
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Message / Goals</label>
+        <textarea name="message" rows="3" required placeholder="Briefly describe what you'd like to achieve in this mentorship..." 
+                  class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors resize-none"></textarea>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+        <button type="button" onclick="document.getElementById('modal-backdrop').remove()" 
+                class="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white bg-slate-800/40 hover:bg-slate-800 rounded-xl transition-colors">
+          Cancel
+        </button>
+        <button type="submit" 
+                class="px-5 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-colors shadow-lg shadow-indigo-600/20">
+          Send Request
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock content %}

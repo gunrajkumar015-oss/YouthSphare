@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tailwind CSS v4 -->
+    <link rel="stylesheet" href="{% static 'src/output.css' %}">
+    <title>{% block title %}DevConnect | Developer Community & Study Buddy Finder{% endblock %}</title> 
+
+    <!-- HTMX for smooth SPA-like interactions without page reloads -->
+    <script src="https://unpkg.com/htmx.org@1.9.10" integrity="sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy5xLSi8nO7UC" crossorigin="anonymous"></script>
+    
+    <!-- Custom Font (Inter / JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* HTMX Indicator transition styles */
+    .htmx-indicator {
+      display: none;
+    }
+    .htmx-request .htmx-indicator {
+      display: inline-block;
+    }
+    .htmx-request.htmx-indicator {
+      display: inline-block;
+    }
+</style>
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-full flex flex-col text-gray-100 bg-[#0D0F17] antialiased selection:bg-[#8B5CF6]/30 selection:text-white">
+
+
+
+  <!-- ========================================== -->
+  <!-- FLASH MESSAGES (Alerts)                    -->
+  <!-- ========================================== -->
+  {% if messages %}
+    <div class="max-w-4xl mx-auto px-4 mt-4 w-full space-y-2">
+      {% for message in messages %}
+        <div class="p-3.5 rounded-2xl border text-xs font-semibold flex items-center justify-between shadow-lg
+          {% if message.tags == 'error' %} bg-rose-500/10 border-rose-500/20 text-rose-400
+          {% elif message.tags == 'success' %} bg-emerald-500/10 border-emerald-500/20 text-emerald-400
+          {% else %} bg-blue-500/10 border-blue-500/20 text-blue-400 {% endif %}">
+          <div class="flex items-center space-x-2">
+            <span>
+              {% if message.tags == 'error' %}
+              ⚠️
+              {% elif message.tags == 'success' %}
+              ✅
+              {% else %}
+              ℹ️
+              {% endif %}
+            </span>
+            <span>{{ message }}</span>
+          </div>
+          <button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-white">✕</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+
+  <!-- ========================================== -->
+  <!-- MAIN PAGE CONTENT (Dynamic Slot)           -->
+  <!-- ========================================== -->
+  <main class="flex-grow">
+    {% block content %}
+    <!-- Child templates will render their view layout here -->
+    {% endblock %}
+  </main>
+
+</body>
+</html>    

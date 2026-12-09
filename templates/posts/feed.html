@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto py-8 px-4">
+
+  
+
+  <!-- Main Feed Stream -->
+  <main class="md:col-span-2 space-y-6">
+    
+    <!-- Feed Dual Tabs -->
+    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+      <div class="flex space-x-4 text-xs font-bold">
+        <a href="?feed=trending" class="{% if current_feed == 'trending' %}text-[#8B5CF6] border-b-2 border-[#8B5CF6]{% else %}text-gray-400 hover:text-white{% endif %} pb-3">
+          <span class="inline-flex items-center justify-center p-1.5 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546A3.75 3.75 0 0012 18z"/>
+            </svg>
+          </span> 
+          Trending Feed
+        </a>
+        <a href="?feed=following" class="{% if current_feed == 'following' %}text-[#8B5CF6] border-b-2 border-[#8B5CF6]{% else %}text-gray-400 hover:text-white{% endif %} pb-3">
+          <span class="inline-flex items-center justify-center p-1.5 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
+            </svg>
+          </span>
+          Following
+        </a>
+      </div>
+    </div>
+
+    <!-- Create Post Input Box -->
+    <div class="bg-[#161926] border border-white/10 rounded-2xl p-4">
+      {% include "posts/partials/creat_post_form.html" %}
+    </div>
+
+    <!-- Feed List Holder -->
+    <div id="feed-posts" class="space-y-4">
+      {% for post in posts %}
+        {% include 'posts/partials/post_card.html' %}
+      {% empty %}
+        <p class="text-xs text-gray-500 text-center py-8">No posts found in this feed.</p>
+      {% endfor %}
+    </div>
+
+  </main>
+
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+  function addCodeSnippetField() {
+    const wrapper = document.getElementById('code-snippets-wrapper');
+    const index = wrapper.children.length;
+
+    const snippetHTML = `
+      <div class="bg-[#0D0F17] border border-purple-500/20 rounded-xl p-3 relative group">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] text-purple-400 font-semibold">Snippet #${index + 1}</span>
+          <button type="button" onclick="this.parentElement.parentElement.remove()" class="text-rose-400 hover:text-rose-300 text-xs">✕ Remove</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mb-2">
+          <input type="text" name="code_titles[]" placeholder="File Name (e.g. index.js)" class="bg-[#161926] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+          <select name="code_languages[]" class="bg-[#161926] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-gray-300 focus:outline-none">
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="cpp">C++</option>
+          </select>
+        </div>
+        <textarea name="codes[]" rows="3" placeholder="// Paste code here..." class="w-full bg-[#161926] border border-white/10 rounded-lg p-2 text-xs font-mono text-emerald-400 focus:outline-none resize-none"></textarea>
+      </div>
+    `;
+    wrapper.insertAdjacentHTML('beforeend', snippetHTML);
+  }
+
+  function resetSnippetsContainer() {
+    const wrapper = document.getElementById('code-snippets-wrapper');
+    if (wrapper) wrapper.innerHTML = '';
+  }
+</script>
+{% endblock extra_js %}

@@ -1,0 +1,72 @@
+      <form hx-post="{% url 'create_post' %}" 
+            enctype="multipart/form-data"
+            hx-target="#feed-posts" 
+            hx-swap="afterbegin"
+            hx-on::after-request="if(event.detail.successful) this.reset()"
+            class="bg-[#161926]/90 border border-purple-500/20 rounded-2xl p-5 mb-6 shadow-xl backdrop-blur-md">
+        {% csrf_token %}
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-gray-400">Posting in:</span>
+            <span class="inline-flex items-center gap-1.5 bg-purple-600/20 border border-purple-500/30 text-purple-300 px-3 py-1 rounded-full text-xs font-semibold">
+              📌 
+              <select name="hub_id" >
+                {% for hub in hubs %}
+                  <option value="{{ hub.id }}"># {{ hub.name }}</option>
+                {% endfor %}
+              </select>
+            </span>
+          </div>
+          
+          <!-- Anonymous Switch -->
+          <label class="flex items-center gap-2 cursor-pointer text-xs text-gray-400 hover:text-white">
+            <input type="checkbox" name="is_anonymous" class="rounded border-white/10 bg-[#0D0F17] text-purple-600 focus:ring-purple-500">
+            <span>Post Anonymously</span>
+          </label>
+        </div>
+
+        <input 
+          type="text"
+          name="title"
+          placeholder="Post Title / Question..."
+          required
+          class="w-full bg-[#0D0F17] border border-white/10 rounded-xl p-3 text-xs text-white mb-2 focus:outline-none focus:border-[#8B5CF6]">
+        
+        <textarea 
+          name="content"
+          rows="3" 
+          placeholder="Write something insightful or share a project link..." 
+          class="w-full bg-[#0D0F17] border border-white/10 rounded-xl p-3 text-xs text-white mb-2 focus:outline-none focus:border-[#8B5CF6] resize-none"></textarea>
+        
+        <!-- multiple Image Upload Input -->
+        
+        <div class="mb-4">
+          <label class="block text-[11px] text-gray-400 mb-1.5">Attach Images</label>
+          <input
+            type="file"
+            name="images"
+            multiple
+            accept="image/*"
+            class="block w-full text-xs text-gray-400 file:mr-4 file:px-3 file:rounded-lg file:border-0 file:text-xs file: font-semibold file:bg-purple-600/20 file:text-purple-300 hover:file:bg-purple-600/30 cursor-pointer">
+        </div>
+
+        <div id="code-snippets-wrapper" class="space-y-3 mb-4"></div>
+
+        <!-- Action Bar -->
+        <div class="flex items-center justify-between pt-3 border-t border-white/5">
+          <button 
+            type="button" 
+            onclick="addCodeSnippetField()"
+            class="text-xs bg-white/5 hover:bg-white/10 text-purple-300 px-3 py-1.5 rounded-xl border border-white/10 transition-all flex items-center gap-1.5">
+            <span>💻 Add Code Snippet</span>
+          </button>
+
+          <button 
+            type="submit" 
+            class="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-5 py-1.5 rounded-xl text-xs transition-all shadow-lg active:scale-95">
+            Post
+          </button>
+        </div>
+
+        
+      </form>

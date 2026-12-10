@@ -83,40 +83,40 @@ Then open `http://127.0.0.1:8000/`.
 
 ### Confessions feed
 
-![Confessions feed](https://raw.githubusercontent.com/gunrajkumar015-oss/YouthSphare/main/docs/images/confession_feed.png)
+![Confessions feed](docs/images/confession_feed.png)
 
 ### Navigation menu
 
-![Navigation menu](https://raw.githubusercontent.com/gunrajkumar015-oss/YouthSphare/main/docs/images/menu.png)
+![Navigation menu](docs/images/menu.png)
 
 ### Study buddy matchmaking
 
-![Study buddy matchmaking](https://raw.githubusercontent.com/gunrajkumar015-oss/YouthSphare/main/docs/images/buddy_matchmaking.png)
+![Study buddy matchmaking](docs/images/buddy_matchmaking.png)
 
 ### Polls
 
-![Polls](https://raw.githubusercontent.com/gunrajkumar015-oss/YouthSphare/main/docs/images/polls.png)
+![Polls](docs/images/polls.png)
 
 ### Profile
 
-![Profile](https://raw.githubusercontent.com/gunrajkumar015-oss/YouthSphare/main/docs/images/profile.png)
+![Profile](docs/images/profile.png)
 
 ### Resources
 
-![Resources sharing](https://raw.githubusercontent.com/gunrajkumar015-oss/YouthSphare/main/docs/images/resources.png)
+![Resources sharing](docs/images/resources.png)
 
 ### Settings
 
-![Settings](https://raw.githubusercontent.com/gunrajkumar015-oss/YouthSphare/main/docs/images/setting.png)
+![Settings](docs/images/setting.png)
 
 ### Senior guidance
 
-![Senior guidance](https://raw.githubusercontent.com/gunrajkumar015-oss/YouthSphare/main/docs/images/guidence.png)
+![Senior guidance](docs/images/guidence.png)
 
 ### Community hubs
 
-![Community hubs](https://raw.githubusercontent.com/gunrajkumar015-oss/YouthSphare/main/docs/images/hub.png)
+![Community hubs](docs/images/hub.png)
 
 ### Opportunities
 
-![Opportunities](https://raw.githubusercontent.com/gunrajkumar015-oss/YouthSphare/main/docs/images/opportunities.png)
+![Opportunities](docs/images/opportunities.png)
